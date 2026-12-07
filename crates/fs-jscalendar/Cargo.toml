@@ -1,4 +1,5 @@
 [package]
+publish = ["freesynergy"]
 name = "fs-jscalendar"
 description = "Shared types of the JSCalendar 2.0 standard for FreeSynergy: time, zones, recurrence rule, participants, upgrade, shared validation, iCalendar conversion. A plain library: no data, no storage, no program"
 version.workspace = true
