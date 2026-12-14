@@ -19,4 +19,4 @@ serde_json = "1"
 thiserror = "2"
 uuid = { version = "1", features = ["v7"] }
 # The shared basic types (Utc, LocalDateTime, Reference ...): a version of our registry, taken by range.
-fs-kernel-types = { version = "0.1.12", registry = "freesynergy" }
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
