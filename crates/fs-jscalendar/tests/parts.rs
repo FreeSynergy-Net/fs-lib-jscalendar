@@ -1,11 +1,11 @@
 //! The shared parts on their own, without an owner's object.
 
-use fs_jscalendar::ical::{Component, parse_entries, split_ics, write_ics};
-use fs_jscalendar::model::{Participant, next_participant_key};
-use fs_jscalendar::time::{Dur, Zone, parse_local, parse_utc};
-use fs_jscalendar::upgrade::upgrade;
-use fs_jscalendar::validate::{Ctx, common, into_result, shared};
-use fs_jscalendar::{Error, new_uid, now_utc};
+use fs_lib_jscalendar::ical::{Component, parse_entries, split_ics, write_ics};
+use fs_lib_jscalendar::model::{Participant, next_participant_key};
+use fs_lib_jscalendar::time::{Dur, Zone, parse_local, parse_utc};
+use fs_lib_jscalendar::upgrade::upgrade;
+use fs_lib_jscalendar::validate::{Ctx, common, into_result, shared};
+use fs_lib_jscalendar::{Error, new_uid, now_utc};
 use serde_json::json;
 
 const MIXED: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:x\r\nBEGIN:VEVENT\r\nUID:e1\r\nDTSTAMP:20260101T000000Z\r\nDTSTART:20260105T090000Z\r\nSUMMARY:E\r\nEND:VEVENT\r\nBEGIN:VTODO\r\nUID:t1\r\nDTSTAMP:20260101T000000Z\r\nSUMMARY:T\r\nEND:VTODO\r\nEND:VCALENDAR\r\n";

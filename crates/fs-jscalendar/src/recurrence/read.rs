@@ -3,7 +3,7 @@
 //! Pattern: Adapter (RRULE text to the typed rule) with typed errors; anything outside the subset
 //! is an [`RruleProblem`], and the caller keeps the original text ([`super::Recurrence::from_rrule`]).
 
-use fs_types::Zone;
+use fs_kernel_types::Zone;
 
 use super::until::until;
 use super::valid::check_combination;

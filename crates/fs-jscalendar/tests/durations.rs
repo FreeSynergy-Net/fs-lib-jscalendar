@@ -1,7 +1,7 @@
 //! Durations from outside cannot break date arithmetic.
 
 use chrono::NaiveDate;
-use fs_jscalendar::time::{Dur, Zone, parse_local, parse_utc};
+use fs_lib_jscalendar::time::{Dur, Zone, parse_local, parse_utc};
 
 #[test]
 fn an_absurd_duration_is_refused_not_a_panic_later() {

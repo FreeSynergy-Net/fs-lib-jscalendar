@@ -2,7 +2,7 @@
 //!
 //! Pattern: Specification by example — each case states one rule of the subset.
 
-use fs_jscalendar::recurrence::{
+use fs_lib_jscalendar::recurrence::{
     ByMonth, Frequency, NDay, OriginalText, Recurrence, RecurrenceRule, RruleProblem, RuleEnd,
     Skip, Weekday,
 };

@@ -4,7 +4,7 @@
 //! (`revision == rev_at_import`), the file name never counts (ADR 0085 section 1). The shape is
 //! field for field the one both topic traits use, so their stand-ins convert without loss.
 
-use fs_types::{FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
+use fs_kernel_types::{FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
 
 /// The channel an object came in through.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

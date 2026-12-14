@@ -2,7 +2,7 @@
 //!
 //! Pattern: Specification by example.
 
-use fs_jscalendar::alert::{Alert, AlertAction, RelativeTo, Trigger};
+use fs_lib_jscalendar::alert::{Alert, AlertAction, RelativeTo, Trigger};
 
 #[test]
 fn offset_relative_to_end_keeps_its_form() {

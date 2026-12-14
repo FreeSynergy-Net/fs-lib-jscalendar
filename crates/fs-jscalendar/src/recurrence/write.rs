@@ -4,7 +4,7 @@
 
 use std::fmt::{Display, Write as _};
 
-use fs_types::LocalDateTime;
+use fs_kernel_types::LocalDateTime;
 
 use super::{Frequency, NDay, RecurrenceRule, RruleProblem, RuleEnd, Skip, Weekday};
 
@@ -87,7 +87,7 @@ impl RecurrenceRule {
     ///
     /// # Errors
     /// `RruleProblem::Zone` for a zone that is unknown or custom, when the rule has an `UNTIL`.
-    pub fn to_rrule_in(&self, zone: &fs_types::Zone) -> Result<String, RruleProblem> {
+    pub fn to_rrule_in(&self, zone: &fs_kernel_types::Zone) -> Result<String, RruleProblem> {
         let until = match self.end {
             RuleEnd::Until(at) => Some(super::until::to_utc_text(at, zone)?),
             _ => None,

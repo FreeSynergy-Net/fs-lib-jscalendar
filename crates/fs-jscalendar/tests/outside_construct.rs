@@ -2,10 +2,10 @@
 //!
 //! Pattern: Specification by example.
 
-use fs_jscalendar::alert::{Alert, AlertAction, RelativeTo, Trigger};
-use fs_jscalendar::origin::{Origin, OriginChannel};
-use fs_jscalendar::recurrence::{Frequency, RecurrenceRule, RuleEnd};
-use fs_types::{BasicValue, FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
+use fs_kernel_types::{BasicValue, FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
+use fs_lib_jscalendar::alert::{Alert, AlertAction, RelativeTo, Trigger};
+use fs_lib_jscalendar::origin::{Origin, OriginChannel};
+use fs_lib_jscalendar::recurrence::{Frequency, RecurrenceRule, RuleEnd};
 
 fn origin() -> Origin {
     Origin::new(
@@ -73,7 +73,7 @@ fn recurrence_rule_every_is_plain_and_fields_are_settable() {
 
 #[test]
 fn model_struct_is_built_from_outside_by_default_and_assignment() {
-    use fs_jscalendar::model::Participant;
+    use fs_lib_jscalendar::model::Participant;
     let mut p = Participant::default();
     p.name = Some("Ada".to_owned());
     p.email = Some("ada@example.org".to_owned());

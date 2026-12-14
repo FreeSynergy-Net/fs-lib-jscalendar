@@ -14,7 +14,7 @@
 //!   an override keyed the same way carrying the changed properties (here `start` and `title`).
 //! * Duration 10:00 - 09:00 is "PT1H" (RFC 8984 sections 5.1.2 / 1.4.6; jscalendarbis-23 sections 4.1.2 / 1.5.6).
 
-use fs_jscalendar::ical::{parse_entries, write_ics};
+use fs_lib_jscalendar::ical::{parse_entries, write_ics};
 use serde_json::json;
 
 const ICS: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//t//EN\r\n\

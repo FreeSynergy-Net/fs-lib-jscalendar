@@ -1,10 +1,10 @@
 //! What used to pass or get lost: fractions after an upgrade, folded lines, second 60, huge values in messages.
 
-use fs_jscalendar::ical::{Component, split_ics, unfolded_lines};
-use fs_jscalendar::quoted;
-use fs_jscalendar::time::{Dur, FOREVER, Zone, parse_local, parse_utc};
-use fs_jscalendar::upgrade::upgrade;
-use fs_jscalendar::validate::{Ctx, shared};
+use fs_lib_jscalendar::ical::{Component, split_ics, unfolded_lines};
+use fs_lib_jscalendar::quoted;
+use fs_lib_jscalendar::time::{Dur, FOREVER, Zone, parse_local, parse_utc};
+use fs_lib_jscalendar::upgrade::upgrade;
+use fs_lib_jscalendar::validate::{Ctx, shared};
 use serde_json::json;
 
 fn all_issues(v: &serde_json::Value) -> Vec<String> {

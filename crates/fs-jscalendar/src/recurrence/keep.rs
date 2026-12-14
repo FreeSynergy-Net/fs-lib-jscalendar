@@ -43,7 +43,7 @@ impl Recurrence {
     /// `UNTIL` becomes that zone's wall clock, a date `UNTIL` the end of that day (see
     /// [`RecurrenceRule::parse_rrule_in`]; `until_adjusted` carries the note).
     #[must_use]
-    pub fn from_rrule_in(text: &str, zone: &fs_types::Zone) -> ReadRecurrence {
+    pub fn from_rrule_in(text: &str, zone: &fs_kernel_types::Zone) -> ReadRecurrence {
         match RecurrenceRule::parse_rrule_in(text, zone) {
             Ok(read) => ReadRecurrence {
                 recurrence: Self::Rule(read.rule),
@@ -61,7 +61,7 @@ impl Recurrence {
     ///
     /// # Errors
     /// `RruleProblem::Zone` for a zone that is unknown or custom, when a rule has an `UNTIL`.
-    pub fn to_rrule_in(&self, zone: &fs_types::Zone) -> Result<String, RruleProblem> {
+    pub fn to_rrule_in(&self, zone: &fs_kernel_types::Zone) -> Result<String, RruleProblem> {
         match self {
             Self::Rule(rule) => rule.to_rrule_in(zone),
             Self::Original(text) => Ok(text.clone()),
