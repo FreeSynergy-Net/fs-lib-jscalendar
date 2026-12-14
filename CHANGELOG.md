@@ -2,6 +2,10 @@
 
 Versions follow ADR 0064 (0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
+## 0.1.1
+
+- Renamed (name wave, stage 2): `fs-jscalendar` is now `fs-lib-jscalendar`. The version line continues (0.1.0 -> 0.1.1); each old name gets one generated pointer version 0.1.1 that only re-exports the new crate, so old requirements keep working. No code change. Written with AI help (Claude Sonnet 5.5, worker).
+
 ## 0.1.0 (unreleased; the tag v0.1.0 is set by the owner)
 
 ### English
