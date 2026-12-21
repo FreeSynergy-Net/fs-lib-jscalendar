@@ -27,12 +27,14 @@ pub(super) fn rule(c: &mut Ctx, r: &RecurrenceRule) {
         c.bad("/recurrenceRule/count", "must be >= 1");
     }
     if let Some(u) = &r.until
-        && parse_local(u).is_err() && parse_utc(u).is_err() {
-            c.bad(
-                "/recurrenceRule/until",
-                format!("not a date-time: {}", quoted(u)),
-            );
-        }
+        && parse_local(u).is_err()
+        && parse_utc(u).is_err()
+    {
+        c.bad(
+            "/recurrenceRule/until",
+            format!("not a date-time: {}", quoted(u)),
+        );
+    }
     for d in &r.by_day {
         if !DAYS.contains(&d.day.as_str()) {
             c.bad(

@@ -32,35 +32,38 @@ pub fn shared<T: serde::Serialize>(c: &mut Ctx, obj: &T) {
     let v = serde_json::to_value(obj).unwrap_or(Value::Null);
     let s = |k: &str| v.get(k).and_then(Value::as_str);
     if let Some(st) = s("start")
-        && parse_local(st).is_err() {
-            c.bad(
-                "/start",
-                format!(
-                    "not a LocalDateTime (no zone suffix, no fraction in 2.0): {}",
-                    quoted(st)
-                ),
-            );
-        }
+        && parse_local(st).is_err()
+    {
+        c.bad(
+            "/start",
+            format!(
+                "not a LocalDateTime (no zone suffix, no fraction in 2.0): {}",
+                quoted(st)
+            ),
+        );
+    }
     for k in ["created", "updated"] {
         if let Some(t) = s(k)
-            && parse_utc(t).is_err() {
-                c.bad(
-                    &format!("/{k}"),
-                    format!("not a UTCDateTime: {}", quoted(t)),
-                );
-            }
+            && parse_utc(t).is_err()
+        {
+            c.bad(
+                &format!("/{k}"),
+                format!("not a UTCDateTime: {}", quoted(t)),
+            );
+        }
     }
     for k in ["timeZone", "recurrenceIdTimeZone"] {
         if let Some(z) = s(k)
-            && Zone::parse(z).is_err() {
-                c.bad(
-                    &format!("/{k}"),
-                    format!(
-                        "not an IANA time zone (JSCalendar 2.0 has no custom zones): {}",
-                        quoted(z)
-                    ),
-                );
-            }
+            && Zone::parse(z).is_err()
+        {
+            c.bad(
+                &format!("/{k}"),
+                format!(
+                    "not an IANA time zone (JSCalendar 2.0 has no custom zones): {}",
+                    quoted(z)
+                ),
+            );
+        }
     }
     if v.get("recurrenceRules").is_some() {
         c.bad(
@@ -98,12 +101,13 @@ pub fn shared<T: serde::Serialize>(c: &mut Ctx, obj: &T) {
     if let Some(ps) = v.get("participants").and_then(Value::as_object) {
         for (k, p) in ps {
             if let Some(st) = p.get("participationStatus").and_then(Value::as_str)
-                && !PARTICIPATION_STATUSES.contains(&st) {
-                    c.bad(
-                        &format!("/participants/{}/participationStatus", short(k)),
-                        format!("{} not in {PARTICIPATION_STATUSES:?}", quoted(st)),
-                    );
-                }
+                && !PARTICIPATION_STATUSES.contains(&st)
+            {
+                c.bad(
+                    &format!("/participants/{}/participationStatus", short(k)),
+                    format!("{} not in {PARTICIPATION_STATUSES:?}", quoted(st)),
+                );
+            }
             for obsolete in ["language", "locationId"] {
                 if p.get(obsolete).is_some() {
                     c.bad(

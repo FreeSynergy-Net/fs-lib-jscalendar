@@ -46,9 +46,10 @@ impl ZoneSource for SystemTzdb {
 fn dir_version(dir: &Path) -> Option<String> {
     let clean = |s: &str| s.trim().to_string();
     if let Ok(zi) = std::fs::read_to_string(dir.join("tzdata.zi"))
-        && let Some(v) = zi.lines().next().and_then(|l| l.strip_prefix("# version ")) {
-            return Some(clean(v)).filter(|v| !v.is_empty());
-        }
+        && let Some(v) = zi.lines().next().and_then(|l| l.strip_prefix("# version "))
+    {
+        return Some(clean(v)).filter(|v| !v.is_empty());
+    }
     std::fs::read_to_string(dir.join("+VERSION"))
         .ok()
         .map(|s| clean(&s))

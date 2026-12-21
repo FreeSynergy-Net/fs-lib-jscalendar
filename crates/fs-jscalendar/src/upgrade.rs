@@ -60,16 +60,20 @@ fn up(mut v: Value, notes: &mut Vec<String>, at: &str) -> Value {
     let was_2 = o.get("version").and_then(Value::as_str) == Some(VERSION);
 
     if let Some(Value::Array(mut rules)) = o.remove("recurrenceRules")
-        && !rules.is_empty() {
-            let first = rules.remove(0);
-            if !o.contains_key("recurrenceRule") {
-                o.insert("recurrenceRule".into(), first);
-            }
-            if !rules.is_empty() {
-                notes.push(format!("{at}: {} further recurrence rule(s) moved to {LEGACY_KEY}; 2.0 allows only one", rules.len()));
-                legacy.insert("recurrenceRules".into(), Value::Array(rules));
-            }
+        && !rules.is_empty()
+    {
+        let first = rules.remove(0);
+        if !o.contains_key("recurrenceRule") {
+            o.insert("recurrenceRule".into(), first);
         }
+        if !rules.is_empty() {
+            notes.push(format!(
+                "{at}: {} further recurrence rule(s) moved to {LEGACY_KEY}; 2.0 allows only one",
+                rules.len()
+            ));
+            legacy.insert("recurrenceRules".into(), Value::Array(rules));
+        }
+    }
     for key in ["excludedRecurrenceRules", "timeZones"] {
         if let Some(x) = o.remove(key) {
             notes.push(format!(
