@@ -2,6 +2,14 @@
 
 Versions follow ADR 0064 (0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
+## 0.2.0 (unreleased; the tag is set by the owner)
+
+### English
+- Changed (pins): `fs-types` is raised from `0.1` to `0.2` (registry `freesynergy`). The public methods `from_rrule_in` and `to_rrule_in` take an `fs_types::Zone` in their signatures, so the type of the public API changes with the dependency: a break by ADR 0064 (0.N.x), hence the minor number goes up to 0.2.0. No code change in this crate; consumers must build against the same `fs-types` 0.2. Written by an AI session (Claude Sonnet 5.5); checked with fmt, check, test and clippy.
+
+### Deutsch
+- Geaendert (Pins): `fs-types` steigt von `0.1` auf `0.2` (Registry `freesynergy`). Die oeffentlichen Methoden `from_rrule_in` und `to_rrule_in` nehmen in ihrer Signatur einen `fs_types::Zone`; der Typ der oeffentlichen API aendert sich also mit der Abhaengigkeit: ein Bruch nach ADR 0064 (0.N.x), daher steigt die Nebenversion auf 0.2.0. Keine Code-Aenderung in diesem Crate; Verbraucher muessen gegen dasselbe `fs-types` 0.2 bauen. Von einer KI-Sitzung geschrieben (Claude Sonnet 5.5); geprueft mit fmt, check, test und clippy.
+
 ## 0.1.0 (unreleased; the tag v0.1.0 is set by the owner)
 
 ### English
