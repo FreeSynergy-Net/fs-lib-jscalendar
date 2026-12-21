@@ -30,11 +30,10 @@ impl Ctx {
 
     /// Report a problem unless `v` is absent or one of `allowed`.
     pub fn one_of(&mut self, path: &str, v: Option<&str>, allowed: &[&str]) {
-        if let Some(s) = v {
-            if !allowed.contains(&s) {
+        if let Some(s) = v
+            && !allowed.contains(&s) {
                 self.bad(path, format!("{} not in {allowed:?}", quoted(s)));
             }
-        }
     }
 
     /// All problems found; empty = valid.

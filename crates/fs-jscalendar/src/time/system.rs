@@ -45,11 +45,10 @@ impl ZoneSource for SystemTzdb {
 /// `# version 2026e` (first line of `tzdata.zi`) or the content of a `+VERSION` file.
 fn dir_version(dir: &Path) -> Option<String> {
     let clean = |s: &str| s.trim().to_string();
-    if let Ok(zi) = std::fs::read_to_string(dir.join("tzdata.zi")) {
-        if let Some(v) = zi.lines().next().and_then(|l| l.strip_prefix("# version ")) {
+    if let Ok(zi) = std::fs::read_to_string(dir.join("tzdata.zi"))
+        && let Some(v) = zi.lines().next().and_then(|l| l.strip_prefix("# version ")) {
             return Some(clean(v)).filter(|v| !v.is_empty());
         }
-    }
     std::fs::read_to_string(dir.join("+VERSION"))
         .ok()
         .map(|s| clean(&s))

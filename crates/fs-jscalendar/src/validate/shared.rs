@@ -31,8 +31,8 @@ pub fn common(c: &mut Ctx, ty: Option<&str>, want: &str, version: Option<&str>, 
 pub fn shared<T: serde::Serialize>(c: &mut Ctx, obj: &T) {
     let v = serde_json::to_value(obj).unwrap_or(Value::Null);
     let s = |k: &str| v.get(k).and_then(Value::as_str);
-    if let Some(st) = s("start") {
-        if parse_local(st).is_err() {
+    if let Some(st) = s("start")
+        && parse_local(st).is_err() {
             c.bad(
                 "/start",
                 format!(
@@ -41,20 +41,18 @@ pub fn shared<T: serde::Serialize>(c: &mut Ctx, obj: &T) {
                 ),
             );
         }
-    }
     for k in ["created", "updated"] {
-        if let Some(t) = s(k) {
-            if parse_utc(t).is_err() {
+        if let Some(t) = s(k)
+            && parse_utc(t).is_err() {
                 c.bad(
                     &format!("/{k}"),
                     format!("not a UTCDateTime: {}", quoted(t)),
                 );
             }
-        }
     }
     for k in ["timeZone", "recurrenceIdTimeZone"] {
-        if let Some(z) = s(k) {
-            if Zone::parse(z).is_err() {
+        if let Some(z) = s(k)
+            && Zone::parse(z).is_err() {
                 c.bad(
                     &format!("/{k}"),
                     format!(
@@ -63,7 +61,6 @@ pub fn shared<T: serde::Serialize>(c: &mut Ctx, obj: &T) {
                     ),
                 );
             }
-        }
     }
     if v.get("recurrenceRules").is_some() {
         c.bad(
@@ -100,14 +97,13 @@ pub fn shared<T: serde::Serialize>(c: &mut Ctx, obj: &T) {
     }
     if let Some(ps) = v.get("participants").and_then(Value::as_object) {
         for (k, p) in ps {
-            if let Some(st) = p.get("participationStatus").and_then(Value::as_str) {
-                if !PARTICIPATION_STATUSES.contains(&st) {
+            if let Some(st) = p.get("participationStatus").and_then(Value::as_str)
+                && !PARTICIPATION_STATUSES.contains(&st) {
                     c.bad(
                         &format!("/participants/{}/participationStatus", short(k)),
                         format!("{} not in {PARTICIPATION_STATUSES:?}", quoted(st)),
                     );
                 }
-            }
             for obsolete in ["language", "locationId"] {
                 if p.get(obsolete).is_some() {
                     c.bad(

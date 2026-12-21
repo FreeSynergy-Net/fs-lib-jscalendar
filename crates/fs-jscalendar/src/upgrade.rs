@@ -59,8 +59,8 @@ fn up(mut v: Value, notes: &mut Vec<String>, at: &str) -> Value {
     };
     let was_2 = o.get("version").and_then(Value::as_str) == Some(VERSION);
 
-    if let Some(Value::Array(mut rules)) = o.remove("recurrenceRules") {
-        if !rules.is_empty() {
+    if let Some(Value::Array(mut rules)) = o.remove("recurrenceRules")
+        && !rules.is_empty() {
             let first = rules.remove(0);
             if !o.contains_key("recurrenceRule") {
                 o.insert("recurrenceRule".into(), first);
@@ -70,7 +70,6 @@ fn up(mut v: Value, notes: &mut Vec<String>, at: &str) -> Value {
                 legacy.insert("recurrenceRules".into(), Value::Array(rules));
             }
         }
-    }
     for key in ["excludedRecurrenceRules", "timeZones"] {
         if let Some(x) = o.remove(key) {
             notes.push(format!(
