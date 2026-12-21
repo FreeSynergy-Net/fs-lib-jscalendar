@@ -13,3 +13,4 @@ Open items for this repo. Done = tick the line in the same commit that does the 
 - [ ] 21.12. Rename fs-jscalendar to fs-lib-jscalendar · Library rename
 - [ ] 21.12. Tag v0.1.0 deleted on origin · the origin tag v0.1.0 was deleted on 8 November, and its target commit is not in the feed, so the local commit cannot be proven (decision needed)
 - [ ] 21.12. Windows workflow for fs-jscalendar · Only check.yml exists; add windows.yml as in fs-objects, since Windows matters for the first users and fs-module-event uses this library
+- [ ] 21.12. publish field blocks crates.io · the pin raise is red on the publish field; publish = ["freesynergy"] blocks crates.io; the publish line is decided, both land when green (started)
