@@ -4,7 +4,7 @@
 //! crate's own `time::Zone`, so the tz database is the one recorded with every import).
 
 use chrono::{Datelike, NaiveDate, NaiveDateTime, Timelike};
-use fs_types::{BasicValue, Date, LocalDateTime, Zone, ZoneKind};
+use fs_kernel_types::{BasicValue, Date, LocalDateTime, Zone, ZoneKind};
 
 use super::RruleProblem;
 use crate::time::Zone as TimeZone;

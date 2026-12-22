@@ -3,7 +3,7 @@
 //! Pattern: Value object — plain data. The shape is field for field the one both topic traits
 //! use, so their stand-ins convert without loss.
 
-use fs_types::Utc;
+use fs_kernel_types::Utc;
 
 /// What an offset trigger counts from. RFC 8984 knows only `start` and `end`; for a task `End`
 /// means its due time (a task has no end), so tasks use `End` where they say "due".

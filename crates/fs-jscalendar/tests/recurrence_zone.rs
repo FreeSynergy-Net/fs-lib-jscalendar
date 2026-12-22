@@ -8,8 +8,8 @@ fn rule(text: &str) -> RecurrenceRule {
     RecurrenceRule::parse_rrule(text).expect("inside the subset")
 }
 
-fn berlin() -> fs_types::Zone {
-    fs_types::Zone::iana("Europe/Berlin").expect("zone")
+fn berlin() -> fs_kernel_types::Zone {
+    fs_kernel_types::Zone::iana("Europe/Berlin").expect("zone")
 }
 
 fn until_of(text: &str) -> String {
@@ -22,7 +22,7 @@ fn until_of(text: &str) -> String {
     };
     format!(
         "{}T{:02}:{:02}:{:02}",
-        fs_types::BasicValue::canonical(&t.date()),
+        fs_kernel_types::BasicValue::canonical(&t.date()),
         t.hour(),
         t.minute(),
         t.second()
@@ -71,7 +71,7 @@ fn utc_until_at_the_daylight_saving_edge() {
 #[test]
 fn utc_until_with_an_unusable_zone_keeps_the_text() {
     let text = "FREQ=DAILY;UNTIL=20260715T073000Z";
-    let custom = fs_types::Zone::custom("/mine").expect("zone");
+    let custom = fs_kernel_types::Zone::custom("/mine").expect("zone");
     assert_eq!(
         RecurrenceRule::parse_rrule_in(text, &custom),
         Err(RruleProblem::Zone)
@@ -124,7 +124,7 @@ fn the_export_writes_the_utc_form_and_reads_back_the_same_wall_clock() {
         r.to_rrule_in(&berlin()).expect("text"),
         "FREQ=DAILY;COUNT=3"
     );
-    let custom = fs_types::Zone::custom("/mine").expect("zone");
+    let custom = fs_kernel_types::Zone::custom("/mine").expect("zone");
     assert_eq!(
         rule("FREQ=DAILY;UNTIL=20260101T000000").to_rrule_in(&custom),
         Err(RruleProblem::Zone)

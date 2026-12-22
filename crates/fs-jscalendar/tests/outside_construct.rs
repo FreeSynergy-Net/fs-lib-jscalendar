@@ -5,7 +5,7 @@
 use fs_jscalendar::alert::{Alert, AlertAction, RelativeTo, Trigger};
 use fs_jscalendar::origin::{Origin, OriginChannel};
 use fs_jscalendar::recurrence::{Frequency, RecurrenceRule, RuleEnd};
-use fs_types::{BasicValue, FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
+use fs_kernel_types::{BasicValue, FileRef, LocalDateTime, MediaType, Reference, Revision, Utc};
 
 fn origin() -> Origin {
     Origin::new(

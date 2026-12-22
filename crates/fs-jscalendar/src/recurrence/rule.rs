@@ -5,7 +5,7 @@
 //! their stand-ins convert into it and back without loss. Not to be confused with
 //! [`crate::model::RecurrenceRule`], the string-typed wire form of one JSCalendar object.
 
-use fs_types::LocalDateTime;
+use fs_kernel_types::LocalDateTime;
 
 /// Day of the week.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

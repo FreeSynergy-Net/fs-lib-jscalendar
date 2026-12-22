@@ -2,6 +2,10 @@
 
 Versions follow ADR 0064 (0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
+## Unreleased
+
+- Changed (names; AI help, Claude Sonnet 5.5, c2; move 6 of the catch-up round): the dependency `fs-types` is now `fs-kernel-types` (0.2); the old name was only a pointer crate that re-exports it, so the types are the same and nothing changes for a caller.
+
 ## 0.2.0 (unreleased; the tag is set by the owner)
 
 ### English
