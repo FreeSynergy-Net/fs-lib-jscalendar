@@ -92,3 +92,51 @@ fn a_folded_line_with_a_multibyte_character_at_the_cut_does_not_panic() {
     assert_eq!(parts.len(), 1);
     assert_eq!(parts[0].uid, "a");
 }
+
+#[test]
+fn upgrade_group_has_the_version_and_its_entries_do_not() {
+    let up = upgrade(json!({
+        "@type": "Group", "uid": "g",
+        "entries": [
+            {"@type": "Event", "uid": "e1", "start": "2026-01-01T10:00:00", "version": "1.0"},
+            {"@type": "Task", "uid": "t1"}
+        ]
+    }));
+    assert_eq!(
+        up.value["version"], "2.0",
+        "the Group itself carries the version"
+    );
+    for e in up.value["entries"].as_array().unwrap() {
+        assert!(
+            e.get("version").is_none(),
+            "an entry of a Group must not carry version: {e}"
+        );
+    }
+    assert_eq!(upgrade(up.value.clone()).value, up.value, "idempotent");
+}
+
+#[test]
+fn upgrade_keeps_the_first_array_rule_when_both_keys_are_present() {
+    let up = upgrade(json!({
+        "@type": "Event", "uid": "u", "start": "2026-01-01T10:00:00",
+        "recurrenceRule": {"frequency": "daily"},
+        "recurrenceRules": [{"frequency": "weekly"}, {"frequency": "monthly"}]
+    }));
+    assert_eq!(
+        up.value["recurrenceRule"]["frequency"], "daily",
+        "the single rule stays"
+    );
+    let kept = &up.value["freesynergy.net:legacy"]["recurrenceRules"];
+    assert_eq!(
+        kept.as_array().map(Vec::len),
+        Some(2),
+        "both array rules are in the legacy note, none is lost: {}",
+        up.value
+    );
+    assert_eq!(kept[0]["frequency"], "weekly");
+    assert!(
+        up.notes.iter().any(|n| n.contains("both present")),
+        "{:?}",
+        up.notes
+    );
+}

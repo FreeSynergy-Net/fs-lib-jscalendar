@@ -2,8 +2,9 @@
 
 Open items for this repo. Done = tick the line in the same commit that does the work.
 
-- [ ] 21.12. Bug: upgrade drops the first array rule silently when both recurrenceRule and recurrenceRules are given · Put it into legacy with a note and add a test, together with calendar step 5d-2
-- [ ] 21.12. Bug: upgrade sets version also on group entries (the spec says MUST NOT; the group itself MUST) · Correct to 2.0 together with calendar step 5d-2
+- [x] 21.12. Bug: upgrade drops the first array rule silently when both recurrenceRule and recurrenceRules are given · Put it into legacy with a note and add a test, together with calendar step 5d-2
+- [x] 21.12. Bug: upgrade sets version also on group entries (the spec says MUST NOT; the group itself MUST) · Correct to 2.0 together with calendar step 5d-2
+- [ ] 23.12. Typed RecurrenceRule is in the crate (recurrence/rule.rs); the open part is planning's column (C11, waits for the JSCalendar conversion). Rename to fs-format-jscalendar + Zone/Origin move: C2 + C6 in the interfaces 0.9.0 wave; heads in this repo before it go in under the old name and are carried (decision C2 23.12.)
 - [ ] 21.12. Event location step v5: JSCalendar locations name · Adds the v5 step for event location with the name of the locations entry
 - [ ] 21.12. Hints H1 to H3 for the next version: changelog examples in the calendar repo are archive only; README tag; RelativeTo documentation · Input for the next library release.
 - [ ] 21.12. Library main is red because the check workflow still pins an old commit · Fix the pin, then the README branches of the library can land.

@@ -48,9 +48,20 @@ fn up(mut v: Value, notes: &mut Vec<String>, at: &str) -> Value {
             *entries = taken
                 .into_iter()
                 .enumerate()
-                .map(|(i, e)| up(e, notes, &format!("{at}/entries/{i}")))
+                .map(|(i, e)| {
+                    let mut entry = up(e, notes, &format!("{at}/entries/{i}"));
+                    // 2.0: `version` belongs to the Group; an entry of a Group MUST NOT carry it (a reader that takes the entry out sets it again, see ical::parse_entries)
+                    if let Some(eo) = entry.as_object_mut() {
+                        eo.remove("version");
+                    }
+                    entry
+                })
                 .collect();
         }
+        if o.get("version").and_then(Value::as_str) != Some(VERSION) {
+            notes.push(format!("{at}: Group version set to 2.0"));
+        }
+        o.insert("version".into(), json!(VERSION));
         return v;
     }
     let mut legacy = match o.remove(LEGACY_KEY) {
@@ -63,7 +74,13 @@ fn up(mut v: Value, notes: &mut Vec<String>, at: &str) -> Value {
         && !rules.is_empty()
     {
         let first = rules.remove(0);
-        if !o.contains_key("recurrenceRule") {
+        if o.contains_key("recurrenceRule") {
+            // both keys are present: the existing single rule wins, the first array rule must not vanish silently (legacy note, with the rest)
+            notes.push(format!(
+                "{at}: `recurrenceRule` and `recurrenceRules` were both present; the array's first rule kept in {LEGACY_KEY}, `recurrenceRule` stays"
+            ));
+            rules.insert(0, first);
+        } else {
             o.insert("recurrenceRule".into(), first);
         }
         if !rules.is_empty() {

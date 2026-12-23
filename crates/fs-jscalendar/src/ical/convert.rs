@@ -31,6 +31,13 @@ pub fn parse_entries(text: &str, at_type: &str) -> Result<(Vec<Value>, Vec<Strin
     let wanted = entries
         .into_iter()
         .filter(|e| e.get("@type").and_then(Value::as_str) == Some(at_type))
+        .map(|mut e| {
+            // taken out of its Group an entry stands alone, and a stand-alone Event or Task carries `version` (the Group's own copy is what 2.0 allows)
+            if let Some(o) = e.as_object_mut() {
+                o.insert("version".into(), json!(crate::model::VERSION));
+            }
+            e
+        })
         .collect();
     Ok((wanted, up.notes))
 }
