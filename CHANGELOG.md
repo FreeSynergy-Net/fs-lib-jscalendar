@@ -2,9 +2,12 @@
 
 Versions follow ADR 0064 (0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
-## 0.2.1 (unreleased; the tag is set by the owner)
+## 0.2.2 (unreleased; the tag is set by the owner)
 
-- Fixed (AI help, Claude Sonnet 5.5, c16; behaviour, additive): `upgrade` no longer drops the first array rule when `recurrenceRule` and `recurrenceRules` are both present: the single rule stays, the array (with its first rule) goes to the legacy note, with a note line. `upgrade` of a Group sets `version` on the Group and no longer on its entries (2.0: an entry MUST NOT carry it); `ical::parse_entries` sets `version` on each entry it takes out, so a stand-alone Event or Task still validates. Tests: `upgrade_group_has_the_version_and_its_entries_do_not`, `upgrade_keeps_the_first_array_rule_when_both_keys_are_present`.
+- Fixed (AI help, Claude Sonnet 5.5; behaviour): `upgrade` no longer drops the first array rule when `recurrenceRule` and `recurrenceRules` are both present: the single rule stays, the array (with its first rule) goes to the legacy note, with a note line. `upgrade` of a Group sets `version` on the Group and no longer on its entries (2.0: an entry MUST NOT carry it); `ical::parse_entries` sets `version` on each entry it takes out, so a stand-alone Event or Task still validates. Tests: `upgrade_group_has_the_version_and_its_entries_do_not`, `upgrade_keeps_the_first_array_rule_when_both_keys_are_present`.
+
+## 0.2.1
+
 - Changed (names; AI help, Claude Sonnet 5.5, c2; move 6 of the catch-up round): the dependency `fs-types` is now `fs-kernel-types` (0.2); the old name was only a pointer crate that re-exports it, so the types are the same and nothing changes for a caller. The minimum is the latest patch, 0.2.5 (move-6 recipe). The crate publishes again so that the registry no longer lists a `fs-jscalendar` that depends on the retired pointer crate.
 
 ## 0.2.0 (unreleased; the tag is set by the owner)
